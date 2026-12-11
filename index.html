@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Transcriptor y Traductor en Vivo</title>
+  <title>Escucha Inglés → Escribe Español</title>
   <style>
     :root {
       --primary: #d86c8c;
@@ -44,11 +44,11 @@
 
     header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     header h1 {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: var(--primary);
       margin-bottom: 6px;
     }
@@ -58,18 +58,22 @@
       color: var(--muted);
     }
 
-    .controls-row {
+    .top-bar {
       display: flex;
       gap: 12px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
       flex-wrap: wrap;
+      margin-bottom: 18px;
+      background: #fff8fa;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
     .lang-group {
       flex: 1;
-      min-width: 140px;
+      min-width: 180px;
     }
 
     label {
@@ -77,46 +81,42 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text);
       outline: none;
     }
 
-    select:focus {
-      border-color: var(--primary);
-    }
-
-    .swap-btn {
-      background: #fdf0f4;
-      border: 1px solid var(--border);
-      color: var(--primary);
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
       cursor: pointer;
-      font-size: 1.1rem;
-      margin-top: 20px;
-      transition: transform 0.2s;
     }
 
-    .swap-btn:hover {
-      transform: rotate(180deg);
+    .toggle-box input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
     .mic-section {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 24px 0;
+      margin: 18px 0 22px;
     }
 
     .mic-btn {
@@ -158,59 +158,51 @@
       text-align: center;
     }
 
-    .boxes {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 600px) {
-      .boxes {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .box {
+    .output-section {
       display: flex;
       flex-direction: column;
+      gap: 10px;
     }
 
     .box-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .box-header span {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--primary);
     }
 
     .action-links button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.8rem;
+      background: #fdf0f4;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
-      margin-left: 8px;
-      text-decoration: underline;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-left: 6px;
     }
 
     .action-links button:hover {
-      color: var(--primary);
+      background: #fae2ea;
     }
 
     textarea {
       width: 100%;
-      height: 190px;
-      padding: 14px;
+      height: 240px;
+      padding: 15px;
       border-radius: 12px;
       border: 1px solid var(--border);
       resize: vertical;
-      font-size: 0.95rem;
-      line-height: 1.5;
+      font-size: 1rem;
+      line-height: 1.55;
       color: var(--text);
       background: #fffcfd;
       outline: none;
@@ -220,32 +212,19 @@
       border-color: var(--primary);
     }
 
-    .interim-text {
-      font-size: 0.85rem;
+    .live-preview {
+      background: #fdf6f8;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
       color: var(--muted);
-      font-style: italic;
-      margin-top: 8px;
-      min-height: 20px;
+      min-height: 38px;
     }
 
-    .manual-translate-bar {
-      margin-top: 14px;
-      text-align: right;
-    }
-
-    .secondary-btn {
-      background: #fdf0f4;
-      color: var(--primary);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .secondary-btn:hover {
-      background: #fae2ea;
+    .live-preview strong {
+      color: var(--text);
+      font-style: normal;
     }
   </style>
 </head>
@@ -253,72 +232,49 @@
 
   <div class="container">
     <header>
-      <h1>Transcriptor y Traductor de Conversación</h1>
-      <p>Habla en inglés o español para transcribir y traducir automáticamente</p>
+      <h1>Inglés en Vivo → Texto en Español</h1>
+      <p>Escucha lo que dicen en inglés y lo va escribiendo directamente en español</p>
     </header>
 
-    <div class="controls-row">
+    <div class="top-bar">
       <div class="lang-group">
-        <label for="sourceLang">Idioma que escucho (Origen)</label>
+        <label for="sourceLang">Acento en inglés que escucha</label>
         <select id="sourceLang">
-          <option value="en-US" data-code="en" selected>Inglés (Estados Unidos)</option>
-          <option value="en-GB" data-code="en">Inglés (Reino Unido)</option>
-          <option value="es-DO" data-code="es">Español</option>
-          <option value="it-IT" data-code="it">Italiano</option>
-          <option value="fr-FR" data-code="fr">Francés</option>
-          <option value="pt-BR" data-code="pt">Portugués</option>
+          <option value="en-US" selected>Inglés (Estados Unidos)</option>
+          <option value="en-GB">Inglés (Reino Unido)</option>
+          <option value="en-AU">Inglés (Australia)</option>
         </select>
       </div>
 
-      <button class="swap-btn" id="swapBtn" title="Intercambiar idiomas">⇄</button>
-
-      <div class="lang-group">
-        <label for="targetLang">Traducir a (Destino)</label>
-        <select id="targetLang">
-          <option value="es" selected>Español</option>
-          <option value="en">Inglés</option>
-          <option value="it">Italiano</option>
-          <option value="fr">Francés</option>
-          <option value="pt">Portugués</option>
-        </select>
-      </div>
+      <label class="toggle-box" for="directSpanishToggle">
+        <input type="checkbox" id="directSpanishToggle" checked>
+        <span>Escribir directo en español</span>
+      </label>
     </div>
 
     <div class="mic-section">
       <button class="mic-btn" id="micBtn">
         <span id="micIcon">🎙️</span>
-        <span id="micText">Iniciar conversación</span>
+        <span id="micText">Iniciar escucha</span>
       </button>
-      <div class="status" id="statusText">Listo para escuchar</div>
+      <div class="status" id="statusText">Listo para escuchar inglés</div>
     </div>
 
-    <div class="boxes">
-      <div class="box">
-        <div class="box-header">
-          <span>Transcripción original</span>
-          <div class="action-links">
-            <button type="button" onclick="copyText('transcriptBox')">Copiar</button>
-            <button type="button" onclick="clearAll()">Limpiar</button>
-          </div>
+    <div class="output-section">
+      <div class="box-header">
+        <span id="outputTitle">Texto directo en español</span>
+        <div class="action-links">
+          <button type="button" onclick="speakText()">🔊 Leer en español</button>
+          <button type="button" onclick="copyText()">Copiar</button>
+          <button type="button" onclick="clearAll()">Limpiar</button>
         </div>
-        <textarea id="transcriptBox" placeholder="Aquí aparecerá lo que se dice en la conversación..."></textarea>
-        <div class="interim-text" id="interimBox"></div>
       </div>
 
-      <div class="box">
-        <div class="box-header">
-          <span>Traducción</span>
-          <div class="action-links">
-            <button type="button" onclick="speakTranslation()">🔊 Escuchar</button>
-            <button type="button" onclick="copyText('translationBox')">Copiar</button>
-          </div>
-        </div>
-        <textarea id="translationBox" placeholder="Aquí aparecerá la traducción automáticamente..." readonly></textarea>
-      </div>
-    </div>
+      <textarea id="spanishBox" placeholder="Aquí irá apareciendo directamente en español lo que se hable en inglés..."></textarea>
 
-    <div class="manual-translate-bar">
-      <button type="button" class="secondary-btn" onclick="triggerTranslation()">Traducir texto escrito</button>
+      <div class="live-preview" id="livePreview">
+        Escuchando en inglés: <em>nada aún</em>
+      </div>
     </div>
   </div>
 
@@ -328,16 +284,21 @@
     const micText = document.getElementById('micText');
     const micIcon = document.getElementById('micIcon');
     const statusText = document.getElementById('statusText');
-    const transcriptBox = document.getElementById('transcriptBox');
-    const interimBox = document.getElementById('interimBox');
-    const translationBox = document.getElementById('translationBox');
+    const spanishBox = document.getElementById('spanishBox');
+    const livePreview = document.getElementById('livePreview');
     const sourceLangSelect = document.getElementById('sourceLang');
-    const targetLangSelect = document.getElementById('targetLang');
-    const swapBtn = document.getElementById('swapBtn');
+    const directSpanishToggle = document.getElementById('directSpanishToggle');
+    const outputTitle = document.getElementById('outputTitle');
 
     let recognition = null;
     let isRecording = false;
-    let translateTimeout = null;
+    let translationQueue = Promise.resolve();
+
+    directSpanishToggle.addEventListener('change', () => {
+      outputTitle.textContent = directSpanishToggle.checked
+        ? 'Texto directo en español'
+        : 'Transcripción en inglés';
+    });
 
     if (!SpeechRecognition) {
       statusText.textContent = 'Tu navegador no soporta reconocimiento de voz. Usa Google Chrome o Edge.';
@@ -351,40 +312,47 @@
         isRecording = true;
         micBtn.classList.add('recording');
         micIcon.textContent = '⏹️';
-        micText.textContent = 'Detener micrófono';
-        statusText.textContent = 'Escuchando conversación...';
+        micText.textContent = 'Detener escucha';
+        statusText.textContent = 'Escuchando inglés y escribiendo en español...';
       };
 
       recognition.onresult = (event) => {
-        let interimTranscript = '';
-        let finalTranscriptChunk = '';
+        let interimEnglish = '';
+        let finalEnglishChunk = '';
 
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const transcript = event.results[i][0].transcript;
           if (event.results[i].isFinal) {
-            finalTranscriptChunk += transcript + ' ';
+            finalEnglishChunk += transcript.trim() + ' ';
           } else {
-            interimTranscript += transcript;
+            interimEnglish += transcript;
           }
         }
 
-        interimBox.textContent = interimTranscript;
+        if (interimEnglish.trim()) {
+          livePreview.innerHTML = 'Escuchando en inglés: <strong>' + escapeHtml(interimEnglish.trim()) + '</strong>';
+        }
 
-        if (finalTranscriptChunk) {
-          transcriptBox.value += finalTranscriptChunk;
-          scheduleTranslation();
+        if (finalEnglishChunk.trim()) {
+          const phrase = finalEnglishChunk.trim();
+          livePreview.innerHTML = 'Última frase en inglés: <strong>' + escapeHtml(phrase) + '</strong>';
+
+          if (directSpanishToggle.checked) {
+            enqueueSpanishPhrase(phrase);
+          } else {
+            appendToBox(phrase);
+          }
         }
       };
 
       recognition.onerror = (event) => {
         if (event.error === 'no-speech') {
-          statusText.textContent = 'No se detectó voz, sigo escuchando...';
+          statusText.textContent = 'Silencio... sigo escuchando inglés';
         } else if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          statusText.textContent = 'Permiso de micrófono denegado o bloqueado. Actívalo en el navegador.';
+          statusText.textContent = 'Permiso de micrófono bloqueado. Actívalo en el navegador.';
           stopRecordingUI();
         } else {
-          statusText.textContent = 'Micrófono detenido (' + event.error + ')';
-          stopRecordingUI();
+          statusText.textContent = 'Aviso del micrófono: ' + event.error;
         }
       };
 
@@ -401,7 +369,7 @@
           } catch (e) {
             stopRecordingUI();
           }
-        }, 250);
+        }, 200);
       };
     }
 
@@ -409,9 +377,8 @@
       isRecording = false;
       micBtn.classList.remove('recording');
       micIcon.textContent = '🎙️';
-      micText.textContent = 'Iniciar conversación';
-      statusText.textContent = 'Micrófono detenido';
-      interimBox.textContent = '';
+      micText.textContent = 'Iniciar escucha';
+      statusText.textContent = 'Escucha detenida';
     }
 
     micBtn.addEventListener('click', () => {
@@ -425,107 +392,68 @@
         try {
           recognition.start();
         } catch (err) {
-          statusText.textContent = 'No se pudo iniciar el micrófono: ' + err.message;
+          statusText.textContent = 'No se pudo iniciar: ' + err.message;
         }
       }
     });
 
-    function scheduleTranslation() {
-      clearTimeout(translateTimeout);
-      translateTimeout = setTimeout(() => {
-        triggerTranslation();
-      }, 450);
+    function appendToBox(text) {
+      const current = spanishBox.value;
+      spanishBox.value = current ? current + ' ' + text : text;
+      spanishBox.scrollTop = spanishBox.scrollHeight;
     }
 
-    async function triggerTranslation() {
-      const fullText = transcriptBox.value.trim();
-      if (!fullText) {
-        translationBox.value = '';
-        return;
-      }
+    function enqueueSpanishPhrase(englishPhrase) {
+      translationQueue = translationQueue.then(async () => {
+        statusText.textContent = 'Traduciendo frase al español...';
+        try {
+          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(englishPhrase)}&langpair=en|es`;
+          const res = await fetch(url);
+          const data = await res.json();
+          const spanishText = (data && data.responseData && data.responseData.translatedText)
+            ? data.responseData.translatedText.trim()
+            : englishPhrase;
 
-      const selectedOption = sourceLangSelect.options[sourceLangSelect.selectedIndex];
-      const sourceCode = selectedOption.getAttribute('data-code');
-      const targetCode = targetLangSelect.value;
-
-      if (sourceCode === targetCode) {
-        translationBox.value = fullText;
-        return;
-      }
-
-      statusText.textContent = 'Traduciendo...';
-
-      try {
-        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(fullText)}&langpair=${sourceCode}|${targetCode}`;
-        const response = await fetch(url);
-        const data = await response.json();
-
-        if (data && data.responseData && data.responseData.translatedText) {
-          translationBox.value = data.responseData.translatedText;
-          statusText.textContent = isRecording ? 'Escuchando conversación...' : 'Traducción actualizada';
-        } else {
-          statusText.textContent = 'No se pudo obtener la traducción.';
+          appendToBox(spanishText);
+          if (isRecording) {
+            statusText.textContent = 'Escuchando inglés y escribiendo en español...';
+          } else {
+            statusText.textContent = 'Listo';
+          }
+        } catch (e) {
+          appendToBox(englishPhrase);
+          statusText.textContent = 'Sin conexión al traductor; se pegó lo escuchado';
         }
-      } catch (err) {
-        statusText.textContent = 'Error de conexión al traducir.';
-      }
+      });
     }
 
-    swapBtn.addEventListener('click', () => {
-      const currentSourceCode = sourceLangSelect.options[sourceLangSelect.selectedIndex].getAttribute('data-code');
-      const currentTargetCode = targetLangSelect.value;
-
-      for (let i = 0; i < sourceLangSelect.options.length; i++) {
-        if (sourceLangSelect.options[i].getAttribute('data-code') === currentTargetCode) {
-          sourceLangSelect.selectedIndex = i;
-          break;
-        }
-      }
-
-      targetLangSelect.value = currentSourceCode;
-
-      const tempText = transcriptBox.value;
-      transcriptBox.value = translationBox.value;
-      translationBox.value = tempText;
-
-      if (isRecording) {
-        recognition.lang = sourceLangSelect.value;
-        recognition.stop();
-      }
-    });
-
-    function copyText(elementId) {
-      const el = document.getElementById(elementId);
-      el.select();
-      navigator.clipboard.writeText(el.value);
-      statusText.textContent = 'Texto copiado al portapapeles';
+    function copyText() {
+      spanishBox.select();
+      navigator.clipboard.writeText(spanishBox.value);
+      statusText.textContent = 'Texto en español copiado';
     }
 
     function clearAll() {
-      transcriptBox.value = '';
-      translationBox.value = '';
-      interimBox.textContent = '';
-      statusText.textContent = 'Campos limpiados';
+      spanishBox.value = '';
+      livePreview.innerHTML = 'Escuchando en inglés: <em>nada aún</em>';
+      statusText.textContent = 'Texto borrado';
     }
 
-    function speakTranslation() {
-      const text = translationBox.value.trim();
+    function speakText() {
+      const text = spanishBox.value.trim();
       if (!text) return;
-
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      const targetCode = targetLangSelect.value;
-
-      const langMap = {
-        es: 'es-ES',
-        en: 'en-US',
-        it: 'it-IT',
-        fr: 'fr-FR',
-        pt: 'pt-BR'
-      };
-
-      utterance.lang = langMap[targetCode] || targetCode;
+      utterance.lang = 'es-ES';
       window.speechSynthesis.speak(utterance);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
   </script>
 </body>
